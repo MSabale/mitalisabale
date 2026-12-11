@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitali Sabale portfolio</title>
+<meta name="claude:search" content="A playful personal portfolio for a computer science student into data analytics and art. A switch flips the whole page between Analyst mode, with a clean radar chart on graph paper, and Artist mode, where the chart blooms into a painted flower and the cursor leaves paint. Projects are taped polaroids, skills are paint tubes and artworks hang on a string. Like a creative developer or data analyst portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal page that shows a split personality, playful but precise
+   IDEA a sketchbook with a switch: Analyst mode is graph paper, Artist mode spills paint over it
+   PICTURE skills as a radar chart that blooms into a painted flower when the switch flips
+   COLOUR paper white + indigo ink; marigold, pink, mint paint
+   TYPE Instrument Serif display, Inter text, Caveat for doodles and notes
+   LAYOUT laptop: name left, chart right, doodle arrow to the switch; phone: name, chart, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#0f1330);--grid:light-dark(#dfe6f7,#1c2350);--ink:light-dark(#1b2457,#eef0ff);--soft:light-dark(#4b5486,#aab0db);--panel:light-dark(#ffffff,#161b42);--edge:light-dark(#cdd5ee,#2c3468);--gold:#f2a516;--pink:#e8457a;--mint:#2bb6a3;--band:light-dark(#1b2457,#070a20);--bandink:#f3f4ff;--photo:light-dark(#fff,#20264f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--pink) 22%,transparent) 0 9%,transparent 22%),radial-gradient(circle at 88% 30%,color-mix(in srgb,var(--gold) 26%,transparent) 0 8%,transparent 20%),radial-gradient(circle at 70% 85%,color-mix(in srgb,var(--mint) 22%,transparent) 0 10%,transparent 24%),radial-gradient(circle at 20% 80%,color-mix(in srgb,var(--gold) 18%,transparent) 0 6%,transparent 16%)}
+body.artist::before{opacity:1}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav,footer{position:relative;z-index:1}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,54px);display:inline;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 0%,transparent) 62%);transition:background .6s}
+.artist h2{background:linear-gradient(100deg,transparent 0 2%,color-mix(in srgb,var(--gold) 55%,transparent) 3% 96%,transparent 98%) 0 72%/100% 38% no-repeat}
+h3{font-size:26px}
+p{margin:0 0 14px;max-width:62ch}
+.note{font-family:Caveat,cursive;font-size:24px;line-height:1.1;color:var(--pink)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--pink)}
+.mode{display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;background:none;border:2px solid var(--ink);border-radius:99px;padding:4px 6px 4px 12px;color:var(--ink);cursor:pointer;min-height:44px}
+.mode .sw{width:46px;height:26px;border-radius:99px;background:var(--ink);position:relative;transition:background .4s}
+.mode .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.artist .mode .sw{background:linear-gradient(90deg,var(--pink),var(--gold))}
+.artist .mode .sw::after{transform:translateX(20px)}
+.mode:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(60px,8.5vw,112px)}
+.hero h1 i{display:block;position:relative;width:max-content}
+.scrib{position:absolute;left:-2%;bottom:-6%;width:104%;height:26%;overflow:visible}
+.scrib path{stroke:var(--pink);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.2s .2s}
+.artist .scrib path{stroke-dashoffset:0}
+.lede{font-size:18px;color:var(--soft);margin-top:18px}
+.who{min-height:3.2em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.fig{position:relative;min-height:520px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .note{position:absolute;right:0;top:0;max-width:10em;text-align:right;margin:0}
+#tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .15s;white-space:nowrap}
+#radar{transition:opacity .6s}
+.artist #radar{opacity:0}
+.pt{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s cubic-bezier(.2,.9,.3,1.25)}
+.artist .pt{transform:scale(1)}
+.lbl{transition:font-size .3s}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--panel);margin-top:28px}
+.split>div{padding:clamp(22px,3vw,40px);transition:opacity .5s,background .5s}
+.split>div+div{border-left:2px dashed var(--ink)}
+.split ul{margin:10px 0 0;padding-left:20px}
+.split li{margin-bottom:6px}
+body:not(.artist) .split>div:first-child,.artist .split>div+div{background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:40px}
+.pol{background:var(--photo);padding:14px 14px 20px;box-shadow:0 2px 0 var(--edge),0 14px 24px -14px rgba(20,30,80,.45);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.4,.5,1);position:relative}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 70%,#fff) 0 8px,color-mix(in srgb,var(--c) 45%,#fff) 8px 16px);opacity:.85}
+.pol svg{width:100%;height:170px;display:block;background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.pol h3{font-family:Caveat,cursive;font-size:30px;margin:12px 0 4px}
+.pol p{color:var(--soft);font-size:15px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;border:1px solid var(--edge);border-radius:99px;padding:2px 10px}
+.small{font-size:13px;color:var(--soft);margin-top:22px}
+.tubes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 56px;margin-top:32px}
+.tube{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:14px}
+.tube b{font-weight:600}
+.body{position:relative;height:30px;display:flex;align-items:center}
+.cap{width:26px;height:30px;border-radius:5px 2px 2px 5px;background:var(--ink);flex:none}
+.metal{width:52px;height:26px;background:linear-gradient(#e3e7f2,#9aa3c0 60%,#d6dbea);border-radius:0 3px 3px 0;flex:none;position:relative}
+.metal::after{content:attr(data-v);position:absolute;inset:0;display:grid;place-items:center;font:700 12px Inter,sans-serif;color:#1b2457}
+.paint{height:20px;border-radius:0 99px 99px 0;background:var(--c);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);position:relative;margin-left:-2px}
+.paint::after{content:"";position:absolute;right:-6px;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--c)}
+.art{background:var(--band);color:var(--bandink);overflow:hidden}
+.art .note{color:var(--gold)}
+.line{position:relative;margin-top:30px}
+.line::before{content:"";position:absolute;left:-10vw;right:-10vw;top:8px;height:2px;background:#c9b48a;transform:rotate(-1deg)}
+.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 2px 16px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(200px,24vw,270px);margin:0;scroll-snap-align:start;position:relative;padding-top:22px;transform-origin:50% 0;transform:rotate(var(--r))}
+.gal figure:hover{animation:sway 1.4s ease-in-out}
+.gal figure::before{content:"";position:absolute;top:0;left:50%;width:12px;height:34px;margin-left:-6px;background:#d9a35b;border-radius:3px;z-index:2;box-shadow:inset -3px 0 #b07a3a}
+.gal svg{width:100%;aspect-ratio:4/5;display:block;background:#fff8ec;border:10px solid #fff;box-shadow:0 12px 24px -10px #000}
+.gal figcaption{margin-top:10px;font-family:Caveat,cursive;font-size:22px}
+@keyframes sway{0%,100%{transform:rotate(var(--r))}30%{transform:rotate(4deg)}65%{transform:rotate(-3deg)}}
+.galbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.art .btn{border-color:var(--bandink);color:var(--bandink)}
+.art .btn.fill{background:var(--gold);border-color:var(--gold);color:#1b2457}
+.time{position:relative;margin-top:30px}
+.time svg{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible}
+.time ol{list-style:none;margin:0;padding:70px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.time b{display:block;font-family:Caveat,cursive;font-size:28px;color:var(--pink)}
+.contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:start}
+form{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:22px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--gold)}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;padding:12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--ink)}
+#sent{min-height:1.4em;color:var(--mint);font-weight:600;margin:0}
+.links{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.links li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.links span{min-width:6em;color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--edge);text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:460px}.fig>svg{top:64px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tubes{grid-template-columns:minmax(0,1fr)}.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr)}.split>div+div{border-left:0;border-top:2px dashed var(--ink)}.board{grid-template-columns:minmax(0,1fr)}.time ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.time svg{display:none}.time ol{padding-top:0}.fig{min-height:360px}.tube{grid-template-columns:6.5em minmax(0,1fr)}.metal{width:40px}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="artist">
+<canvas id="trail" aria-hidden="true"></canvas>
+<nav><div class="wrap"><b>Mitali.</b><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#art">Art</a><a href="#contact">Contact</a>
+<button class="mode" id="mode" aria-pressed="true"><span id="modeTxt">Artist mode</span><span class="sw"></span></button></div></nav>
+
+<main>
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="note" id="hi">hi, I'm</p>
+    <h1>Mitali<i>Sabale<svg class="scrib" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 70 8, 150 34, 210 16 S 290 22, 296 12"/></svg></i></h1>
+    <p class="lede who" id="who">I turn messy data into clear stories, and paint on the side. Flip the switch to meet the other half.</p>
+    <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></div>
+  </div>
+  <div class="fig" id="bloomBox"><svg id="bloom" role="img" aria-label="Skills chart: a radar chart in analyst mode, a flower in artist mode"></svg><div id="tip"></div><p class="note" id="figNote">same data, painted. flip the switch ↗</p></div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap">
+  <h2>Two sides of one brain</h2>
+  <p class="lede">People say logic and art don't mix. I think they need each other: a good analysis finds the story, and good design makes people care about it.</p>
+  <div class="split">
+    <div><h3>The analyst</h3><p>Cleaning raw datasets, asking sharp questions and finding the pattern nobody noticed.</p><ul><li>Python, SQL and Excel for wrangling data</li><li>Power BI and Tableau dashboards</li><li>Statistics, EDA and storytelling with numbers</li></ul></div>
+    <div><h3>The artist</h3><p>Off-screen I sketch, paint and design, and that eye for colour is why my charts look the way they do.</p><ul><li>Illustration, sketching and painting</li><li>Canva and Figma for layouts and posters</li><li>Making complex things feel simple</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Things I've built</h2>
+  <div class="board" id="proj"></div>
+  <p class="small">Sample projects to show the layout. Replace them with your own work and links.</p>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>My paint box</h2>
+  <p class="lede" style="margin-top:14px">Every tool is a colour. The more I use it, the more paint is out of the tube.</p>
+  <div class="tubes" id="sk"></div>
+</div></section>
+
+<section class="band art" id="art"><div class="wrap">
+  <h2 style="background:none">Creative corner</h2>
+  <p style="margin-top:12px">Generative pieces made with code, hung out to dry. Each one is drawn from random data, so every click paints a new set.</p>
+  <div class="line"><div class="gal" id="gal" tabindex="0" aria-label="Gallery of generative artworks"></div></div>
+  <div class="galbar"><p class="note" style="margin:0">no two are ever the same ✿</p><div class="btns" style="margin:0"><button class="btn" id="prev" aria-label="Previous artwork">←</button><button class="btn" id="next" aria-label="Next artwork">→</button><button class="btn fill" id="repaint">Paint new set</button></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>My journey so far</h2>
+  <div class="time"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 120 0, 200 60, 320 30 S 520 0, 640 30 S 860 60, 1000 26" fill="none" stroke="var(--mint)" stroke-width="8" stroke-linecap="round" opacity=".7"/></svg><ol id="time"></ol></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Let's make something insightful, and beautiful</h2>
+    <p class="lede">Open to data analytics internships, creative collaborations and chats with people who love both numbers and colour.</p>
+    <ul class="links">
+      <li><span>Email</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/">linkedin.com/in/your-profile</a></li>
+      <li><span>GitHub</span><a href="https://github.com/">github.com/your-username</a></li>
+    </ul>
+  </div>
+  <form id="f">
+    <label for="nm">Your name<input id="nm" required autocomplete="name"></label>
+    <label for="em">Email<input id="em" type="email" required autocomplete="email"></label>
+    <label for="msg">Message<textarea id="msg" rows="4" required></textarea></label>
+    <button class="btn fill" type="submit">Draft message</button>
+    <p id="sent" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="band">Designed and coded by Mitali Sabale · made with data and doodles</footer>
+
+<script>
+{
+const B=document.body,modeBtn=document.getElementById('mode');
+const copy={artist:["Artist mode","hi, I'm","I turn messy data into clear stories, and paint on the side. Flip the switch to meet the other half.","same data, painted. flip the switch ↗"],analyst:["Analyst mode","hello, I'm","Computer Science student in data analytics. Python, SQL, dashboards and a soft spot for a clean chart.","skills as a radar chart. now flip it back ↗"]};
+const setMode=a=>{B.classList.toggle('artist',a);modeBtn.setAttribute('aria-pressed',a);const c=copy[a?'artist':'analyst'];document.getElementById('modeTxt').textContent=c[0];document.getElementById('hi').textContent=c[1];document.getElementById('who').textContent=c[2];document.getElementById('figNote').textContent=c[3];try{localStorage.setItem('mode',a?'artist':'analyst')}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('mode')}catch(e){}
+setMode(saved!=='analyst');
+modeBtn.addEventListener('click',()=>setMode(!B.classList.contains('artist')));
+
+const skills=[["Python",85,"#f2a516"],["SQL",80,"#e8457a"],["Power BI",75,"#2bb6a3"],["Excel",90,"#f2a516"],["Statistics",70,"#e8457a"],["Design",88,"#2bb6a3"],["Stories",82,"#f2a516"],["Java",65,"#e8457a"]];
+const box=document.getElementById('bloomBox'),s=document.getElementById('bloom'),tip=document.getElementById('tip');
+const drawBloom=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=skills.length,lab=W>=380,cx=W/2,cy=H*.46,R=Math.max(60,Math.min(W/2-(lab?115:14),H*.38));
+const ang=i=>i/n*Math.PI*2-Math.PI/2,P=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+let g=`<path d="M${cx} ${cy} C ${cx-30} ${cy+H*.25}, ${cx+20} ${cy+H*.35}, ${cx-10} ${H}" stroke="#2bb6a3" stroke-width="5" fill="none" class="pt" style="transform-origin:top"/><path class="pt" d="M${cx-8} ${cy+H*.33} q -60 -10 -80 -50 q 50 0 80 50z" fill="#2bb6a3" opacity=".8"/>`;
+let r='<g id="radar">';[.25,.5,.75,1].forEach(f=>r+=`<polygon points="${skills.map((k,i)=>P(i,R*f).join(',')).join(' ')}" fill="none" stroke="var(--edge)"/>`);
+skills.forEach((k,i)=>{const [x,y]=P(i,R);r+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--edge)"/>`});
+r+=`<polygon points="${skills.map((k,i)=>P(i,R*k[1]/100).join(',')).join(' ')}" fill="color-mix(in srgb,var(--ink) 14%,transparent)" stroke="var(--ink)" stroke-width="2.5"/>`;
+skills.forEach((k,i)=>{const [x,y]=P(i,R*k[1]/100);r+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`});r+='</g>';
+let f='';skills.forEach((k,i)=>{const a=ang(i),L=R*k[1]/100,w=L*.34,[ex,ey]=P(i,L),[mx,my]=P(i,L*.55),px=-Math.sin(a)*w,py=Math.cos(a)*w;
+f+=`<path class="pt petal" data-i="${i}" style="transform-origin:${cx}px ${cy}px;transform-box:view-box;transition-delay:${i*.06}s" d="M${cx} ${cy} Q ${mx+px} ${my+py} ${ex} ${ey} Q ${mx-px} ${my-py} ${cx} ${cy}Z" fill="${k[2]}" fill-opacity=".8" stroke="var(--ink)" stroke-width="1.5"/>`});
+f+=`<circle class="pt" cx="${cx}" cy="${cy}" r="${R*.11}" fill="#f2a516" stroke="var(--ink)" stroke-width="2"/>`;
+let hit='';skills.forEach((k,i)=>{const [x,y]=P(i,R*k[1]/100*.7);hit+=`<circle class="petal" data-i="${i}" cx="${x}" cy="${y}" r="${Math.max(16,R*.16)}" fill="transparent"/>`});
+let t='';if(lab)skills.forEach((k,i)=>{const a=ang(i),[x,y]=P(i,R+14),an=Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end';t+=`<text x="${x}" y="${y+6}" text-anchor="${an}" font-family="Caveat,cursive" font-size="23" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${k[0]}</text>`});
+s.innerHTML=g+r+f+hit+t;};
+const roB=new ResizeObserver(drawBloom);roB.observe(s);
+s.addEventListener('pointermove',e=>{const p=e.target.closest('.petal');if(!p){tip.style.opacity=0;return}const k=skills[p.dataset.i],rc=box.getBoundingClientRect();tip.textContent=k[0]+' · '+k[1]+'%';tip.style.left=Math.max(0,Math.min(e.clientX-rc.left+12,rc.width-140))+'px';tip.style.top=(e.clientY-rc.top-38)+'px';tip.style.opacity=1;});
+s.addEventListener('pointerleave',()=>tip.style.opacity=0);
+
+const cv=document.getElementById('trail'),cx2=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fit=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx2.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const cols=['#e8457a','#f2a516','#2bb6a3'];let ci=0,last=null,until=0,running=false;
+const loop=()=>{cx2.globalCompositeOperation='destination-out';cx2.fillStyle='rgba(0,0,0,.035)';cx2.fillRect(0,0,innerWidth,innerHeight);cx2.globalCompositeOperation='source-over';if(performance.now()<until)requestAnimationFrame(loop);else{cx2.clearRect(0,0,innerWidth,innerHeight);running=false}};
+addEventListener('pointermove',e=>{if(reduce||!B.classList.contains('artist')||e.pointerType==='touch')return;const p=[e.clientX,e.clientY];if(last){const d=Math.hypot(p[0]-last[0],p[1]-last[1]);cx2.strokeStyle=cols[Math.floor(ci/40)%3];cx2.globalAlpha=.35;cx2.lineCap='round';cx2.lineWidth=Math.max(4,18-d*.3);cx2.beginPath();cx2.moveTo(last[0],last[1]);cx2.lineTo(p[0],p[1]);cx2.stroke();cx2.globalAlpha=1;ci++}last=p;until=performance.now()+2500;if(!running){running=true;requestAnimationFrame(loop)}});
+document.addEventListener('pointerleave',()=>last=null);
+
+const projects=[
+["Food delivery trends","Explored 50k orders to find peak hours, top cuisines by city and what causes late deliveries, then built a dashboard to tell the story.",["Python","Pandas","Power BI"],"#f2a516","bars","-2.5deg"],
+["Study habits vs. scores","Cleaned student survey data and trained a simple model to show which habits matter most for exam scores.",["Python","scikit-learn","Matplotlib"],"#e8457a","dots","1.8deg"],
+["Mood of the city","A year of weather against music-listening moods, designed as a hand-illustrated poster. Analysis meets illustration.",["SQL","Tableau","Figma"],"#2bb6a3","wave","-1deg"]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const mini=(t,c)=>{let o='';if(t==='bars'){for(let i=0;i<9;i++){const h=30+rnd()*95;o+=`<rect x="${18+i*31}" y="${140-h}" width="20" height="${h}" rx="4" fill="${c}" opacity="${i===6?1:.45}"/>`}}
+else if(t==='dots'){for(let i=0;i<40;i++){const x=20+rnd()*260,y=130-(x-20)*.38-rnd()*30;o+=`<circle cx="${x}" cy="${y}" r="5" fill="${c}" opacity=".7"/>`}o+=`<line x1="20" y1="135" x2="285" y2="30" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`}
+else{let d='M0 100';for(let x=0;x<=300;x+=20)d+=` L${x} ${80+Math.sin(x/30)*30+rnd()*14}`;o+=`<path d="${d} L300 150 L0 150Z" fill="${c}" opacity=".55"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="250" cy="34" r="16" fill="#f2a516"/>`}return `<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true">${o}</svg>`};
+document.getElementById('proj').innerHTML=projects.map(p=>`<article class="pol" style="--c:${p[3]};--r:${p[5]}">${mini(p[4],p[3])}<h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2].map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
+
+const tools=[["Python",85,"#f2a516"],["SQL",80,"#e8457a"],["Excel",90,"#2bb6a3"],["Power BI / Tableau",75,"#f2a516"],["Statistics",70,"#e8457a"],["Java",65,"#2bb6a3"],["Canva / Figma",88,"#f2a516"],["Sketching & painting",92,"#e8457a"]];
+const sk=document.getElementById('sk');
+sk.innerHTML=tools.map(t=>`<div class="tube" style="--c:${t[2]}"><b>${t[0]}</b><div class="body" title="${t[1]}%"><span class="cap"></span><span class="metal" data-v="${t[1]}%"></span><span class="paint" data-w="${t[1]*.8}"></span></div></div>`).join('');
+const squeeze=()=>sk.querySelectorAll('.paint').forEach(p=>p.style.width='calc('+p.dataset.w+'% - 60px)');
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){squeeze();io.disconnect()}});io.observe(sk);setTimeout(squeeze,2500);
+
+const pal=[["#e8457a","#f2a516","#2bb6a3","#1b2457"],["#1b2457","#e8457a","#ffd27a","#7fd6c8"],["#f2a516","#1b2457","#ff8fb1","#2bb6a3"]];
+const titles=["Scatter garden","Petal histogram","Noise and nectar","Correlation bloom","Regression river","Outlier sun"];
+const art=k=>{const p=pal[k%3];let o='';const type=k%3;
+if(type===0){for(let i=0;i<26;i++){o+=`<circle cx="${rnd()*240}" cy="${rnd()*300}" r="${8+rnd()*40}" fill="${p[i%4]}" opacity=".7"/>`}}
+else if(type===1){for(let i=0;i<12;i++){const h=40+rnd()*220;o+=`<rect x="${10+i*19}" y="${290-h}" width="15" height="${h}" rx="7" fill="${p[i%4]}" opacity=".85"/><circle cx="${17.5+i*19}" cy="${280-h}" r="${6+rnd()*8}" fill="${p[(i+1)%4]}"/>`}}
+else{for(let j=0;j<7;j++){let d=`M0 ${40+j*38}`;for(let x=0;x<=240;x+=24)d+=` Q ${x+12} ${40+j*38+(rnd()-.5)*60} ${x+24} ${40+j*38}`;o+=`<path d="${d}" fill="none" stroke="${p[j%4]}" stroke-width="${6+rnd()*10}" stroke-linecap="round" opacity=".85"/>`}o+=`<circle cx="${60+rnd()*120}" cy="${50+rnd()*60}" r="26" fill="${p[1]}"/>`}
+return `<svg viewBox="0 0 240 300" role="img" aria-label="Generative artwork">${o}</svg>`};
+const gal=document.getElementById('gal');
+const paint=()=>{gal.innerHTML=titles.map((t,i)=>`<figure style="--r:${((rnd()-.5)*5).toFixed(1)}deg">${art(i)}<figcaption>${t}, no. ${Math.floor(rnd()*90+10)}</figcaption></figure>`).join('')};
+paint();
+document.getElementById('repaint').addEventListener('click',()=>{seed=Math.floor(Math.random()*2e9)+1;paint()});
+const step=d=>gal.scrollBy({left:d*gal.firstElementChild.offsetWidth*1.1,behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const time=[["The spark","Wrote my first line of code and got hooked on making things work."],["CS major","Started my Computer Science degree and fell for databases and statistics."],["Data clicked","My first dashboard project, when numbers started telling stories."],["Now","Building analytics projects with a designer's eye, and looking for internships."]];
+document.getElementById('time').innerHTML=time.map(t=>`<li><b>${t[0]}</b><p>${t[1]}</p></li>`).join('');
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='Thanks '+document.getElementById('nm').value.trim()+'! This demo form doesn\'t send yet, so please email me at the address on the left.'});
+}
+</script>
+</body>
+</html>
